@@ -10,5 +10,4 @@ permissions:
 
 jobs:
   ci:
-    # Pinned to the merge commit on github-actions main until it is tagged v1.
-    uses: sonalip9/github-actions/.github/workflows/ci-node.yml@cf8f5bf50eb9c33fe1aec1e0757a4dde7c1a45b7
+    uses: sonalip9/github-actions/.github/workflows/ci-node.yml@v1
