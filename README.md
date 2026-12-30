@@ -5,16 +5,17 @@ override any rule.
 
 ## Set up a project
 
-1. Install the package and its peers:
+1. Copy these files from [`examples/consumer`](examples/consumer): `eslint.config.mjs`,
+   `tsconfig.json`, `prettier.config.mjs`, `commitlint.config.mjs`, `lefthook.yml`,
+   `vitest.config.ts`, `.editorconfig`, `.gitignore`, `.prettierignore` and `pnpm-workspace.yaml`.
+2. In `package.json`, set `"type": "module"` and copy `scripts` and `packageManager` from the
+   example.
+3. Install the package and its peers. This also sets up the git hooks:
 
    ```sh
-   pnpm add -D @sonalip9/devx eslint@^10 typescript@~6.0 prettier@^3 lefthook @commitlint/cli
+   pnpm add -D @sonalip9/devx eslint@^10 typescript@~6.0 prettier@^3 lefthook @commitlint/cli vitest @types/node
    ```
 
-2. Copy the files in [`examples/consumer`](examples/consumer): `eslint.config.mjs`, `tsconfig.json`,
-   `prettier.config.mjs`, `commitlint.config.mjs`, `lefthook.yml`, `.editorconfig` and
-   `pnpm-workspace.yaml`. Copy the `scripts` from its `package.json`.
-3. Run `pnpm install` to set up the git hooks.
 4. Add CI in `.github/workflows/ci.yml`:
 
    ```yaml
@@ -25,6 +26,9 @@ override any rule.
      ci:
        uses: sonalip9/github-actions/.github/workflows/ci-node.yml@v1
    ```
+
+Folders are camelCase and `.ts` files snake_case. React is not covered yet, so PascalCase
+component files are rejected.
 
 ## Override a rule
 

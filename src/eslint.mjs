@@ -28,6 +28,8 @@ export default defineConfig(
     languageOptions: { parserOptions: { projectService: true } },
     plugins: { import: importPlugin, 'check-file': checkFile },
     settings: {
+      // Which files the import rules parse. Without these, `no-cycle` skips TypeScript.
+      ...importPlugin.flatConfigs.typescript.settings,
       'import-x/resolver-next': [createTypeScriptImportResolver({ alwaysTryTypes: true })],
     },
     rules: {
@@ -132,6 +134,11 @@ export default defineConfig(
     extends: [tseslint.configs.disableTypeChecked],
     languageOptions: { globals: globals.node },
     rules: { '@typescript-eslint/explicit-function-return-type': 'off' },
+  },
+  {
+    files: ['**/*.cjs'],
+    languageOptions: { sourceType: 'commonjs' },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
     // Tools require a default export from their config files.

@@ -9,6 +9,8 @@ Config is at the root and in `src/` and `tsconfig/`; `examples/consumer` is what
 - No production credentials in an agent environment.
 - Commits and pull request titles follow Conventional Commits.
 - When output is wrong, fix the instructions, checks or permissions before blaming the model.
+- Rules ship as a versioned package and a project overrides them locally. There is no warn tier.
+- TypeScript stays below 6.1 until typescript-eslint supports a newer one.
 - A new or stricter rule needs a bad fixture and is a breaking change (a minor bump before 1.0).
 
 ## Definition of Done

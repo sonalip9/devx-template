@@ -19,12 +19,17 @@ const BAD_FIXTURES: readonly (readonly [file: string, rules: readonly string[]])
   ['too_many_params.ts', ['max-params']],
   ['default_export.ts', ['import/no-default-export']],
   ['import_order.ts', ['import/order']],
+  ['cycle_a.ts', ['import/no-cycle']],
   ['disable_without_reason.ts', ['@eslint-community/eslint-comments/require-description']],
   ['BadName.ts', ['check-file/filename-naming-convention']],
   ['test_alias.test.ts', ['vitest/consistent-test-it']],
 ];
 
-const GOOD_FIXTURES = ['fixtures/good/sum.ts', 'fixtures/good/sum.test.ts'];
+const GOOD_FIXTURES = [
+  'fixtures/good/sum.ts',
+  'fixtures/good/sum.test.ts',
+  'fixtures/good/tool_config.cjs',
+];
 
 async function lint(file: string, rulesOff: readonly string[] = []): Promise<string[]> {
   const eslint = new ESLint({

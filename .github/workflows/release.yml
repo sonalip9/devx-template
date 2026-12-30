@@ -13,6 +13,6 @@ jobs:
   release:
     uses: sonalip9/github-actions/.github/workflows/release-node.yml@7b511b2272e51b9d4509ac1dd5280326a2b14818
     with:
-      publish-command: pnpm publish --access public --no-git-checks
+      publish-command: pnpm publish --access public --no-git-checks --provenance
     secrets:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
