@@ -1,0 +1,14 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    # Pinned to the commit on the github-actions branch until it is tagged v1.
+    uses: sonalip9/github-actions/.github/workflows/ci-node.yml@1556e7b1708a2beabaa1c07ad9e8712e2cd7b483

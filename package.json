@@ -1,0 +1,78 @@
+{
+  "name": "@sonalip9/devx",
+  "version": "0.0.0",
+  "description": "Strict lint, format, commit and hook config for TypeScript (pnpm) projects",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sonalip9/devx-template.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./eslint": "./src/eslint.mjs",
+    "./prettier": "./prettier.mjs",
+    "./commitlint": "./commitlint.mjs",
+    "./lefthook.base.yml": "./lefthook.base.yml",
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "tsconfig",
+    "prettier.mjs",
+    "commitlint.mjs",
+    "lefthook.base.yml"
+  ],
+  "scripts": {
+    "lint": "eslint --max-warnings 0 .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p fixtures/good/tsconfig.json",
+    "test": "vitest run",
+    "prepare": "lefthook install"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "dependencies": {
+    "@commitlint/config-conventional": "21.3.0",
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
+    "@eslint/js": "10.0.1",
+    "@vitest/eslint-plugin": "1.6.29",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-import-resolver-typescript": "4.4.6",
+    "eslint-plugin-check-file": "3.3.2",
+    "eslint-plugin-import-x": "4.20.4",
+    "globals": "17.15.1",
+    "typescript-eslint": "8.77.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/lint": "21.3.0",
+    "@commitlint/load": "21.3.0",
+    "@commitlint/types": "21.3.0",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "lefthook": "2.3.3",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "@commitlint/cli": "^21.0.0",
+    "eslint": "^10.0.0",
+    "lefthook": "^2.0.0",
+    "prettier": "^3.0.0",
+    "typescript": ">=6.0.0 <6.1.0",
+    "vitest": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  }
+}

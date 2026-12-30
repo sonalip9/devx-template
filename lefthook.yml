@@ -1,0 +1,12 @@
+extends:
+  - lefthook.base.yml
+
+# The example imports the published package, which this repo does not install.
+pre-commit:
+  commands:
+    lint:
+      exclude:
+        - 'examples/**'
+    format:
+      exclude:
+        - 'examples/**'
