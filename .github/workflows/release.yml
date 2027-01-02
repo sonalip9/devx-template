@@ -11,8 +11,11 @@ permissions:
 
 jobs:
   release:
-    uses: sonalip9/github-actions/.github/workflows/release-node.yml@7b511b2272e51b9d4509ac1dd5280326a2b14818
+    uses: sonalip9/github-actions/.github/workflows/release-node.yml@532ff0d4af659a9225615ca608574dc08574e02f
     with:
       publish-command: pnpm publish --access public --no-git-checks --provenance
+      # Auto-merge turns on once the release GitHub App is set up.
+      app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+      auto-merge: ${{ vars.RELEASE_APP_CLIENT_ID != '' }}
     secrets:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
