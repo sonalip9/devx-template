@@ -1,6 +1,6 @@
 {
   "name": "@sonalip9/devx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Strict lint, format, commit and hook config for TypeScript (pnpm) projects",
   "license": "MIT",
   "type": "module",
