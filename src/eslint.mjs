@@ -17,6 +17,13 @@ import { escalateWarnings } from './escalate_warnings.mjs';
 
 const TEST_FILES = ['**/*.{test,spec}.{ts,tsx}', '**/__tests__/**'];
 
+// Name shapes, as globs, because a rule value takes one pattern.
+const SNAKE = '+([a-z])*([a-z0-9])*(_+([a-z0-9]))';
+const CAMEL = '+([a-z])*([a-z0-9])*([A-Z]*([a-z0-9]))';
+const PASCAL = '+([A-Z]*([a-z0-9]))';
+// A hook file is named after its hook: `useUsers`.
+const HOOK = 'use+([A-Z]*([a-z0-9]))';
+
 export default defineConfig(
   { ignores: ['**/dist/**', '**/build/**', '**/coverage/**'] },
   js.configs.recommended,
@@ -92,12 +99,17 @@ export default defineConfig(
       'import/no-default-export': 'error',
       'check-file/filename-naming-convention': [
         'error',
-        { '**/*.{ts,tsx}': 'SNAKE_CASE' },
+        {
+          '**/*.ts': `@(${SNAKE}|${HOOK})`,
+          // A component file is named after its component: `UserCard`.
+          '**/*.tsx': `@(${SNAKE}|${HOOK}|${PASCAL})`,
+        },
         { ignoreMiddleExtensions: true },
       ],
       'check-file/folder-naming-convention': [
         'error',
-        { '**/': 'CAMEL_CASE' },
+        // A component may have its own PascalCase folder.
+        { '**/': `@(${CAMEL}|${PASCAL})` },
         { ignoreWords: ['__tests__', '__snapshots__', '__generated__'] },
       ],
       'max-lines-per-function': ['error', { max: 200, skipBlankLines: true, skipComments: true }],
