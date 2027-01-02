@@ -22,6 +22,9 @@ const BAD_FIXTURES: readonly (readonly [file: string, rules: readonly string[]])
   ['cycle_a.ts', ['import/no-cycle']],
   ['disable_without_reason.ts', ['@eslint-community/eslint-comments/require-description']],
   ['BadName.ts', ['check-file/filename-naming-convention']],
+  ['badName.ts', ['check-file/filename-naming-convention']],
+  ['badCard.tsx', ['check-file/filename-naming-convention']],
+  ['bad_folder-name/value.ts', ['check-file/folder-naming-convention']],
   ['test_alias.test.ts', ['vitest/consistent-test-it']],
 ];
 
@@ -29,6 +32,9 @@ const GOOD_FIXTURES = [
   'fixtures/good/sum.ts',
   'fixtures/good/sum.test.ts',
   'fixtures/good/tool_config.cjs',
+  'fixtures/good/UserCard/UserCard.tsx',
+  'fixtures/good/UserCard/UserCard.test.tsx',
+  'fixtures/good/UserCard/useUsers.ts',
 ];
 
 async function lint(file: string, rulesOff: readonly string[] = []): Promise<string[]> {

@@ -27,8 +27,9 @@ override any rule.
        uses: sonalip9/github-actions/.github/workflows/ci-node.yml@v1
    ```
 
-Folders are camelCase and `.ts` files snake_case. React is not covered yet, so PascalCase
-component files are rejected.
+Naming: files are snake_case, a hook file takes its hook's name (`useUsers.ts`), a component
+`.tsx` file is PascalCase, and folders are camelCase or PascalCase. React and React Native lint
+rules are not included yet.
 
 ## Override a rule
 
